@@ -1,0 +1,7 @@
+[
+  { "id": 221, "title": "Broken street light on Vitosha Blvd", "category": "Lighting", "priority": 2, "status": "Submitted", "hoursOpen": 0 },
+  { "id": 222, "title": "Pothole in front of the school", "category": "Roads", "priority": 6, "status": "In Review", "hoursOpen": 9 },
+  { "id": 223, "title": "Overflowing bins near the market", "category": "Waste", "priority": 3, "status": "Approved", "hoursOpen": 12 },
+  { "id": 224, "title": "Graffiti on the library wall", "category": "One", "priority": 5, "status": "Resolved", "hoursOpen": 140 },
+  { "id": 225, "title": "Water leak under the bridge", "category": "Water", "priority": 1, "status": "Submitted", "hoursOpen": -9 }  
+]
