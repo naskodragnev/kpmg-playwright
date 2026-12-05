@@ -1,9 +1,9 @@
-import { idFormatting } from './request-utils';
-import { slaCalculation } from './request-utils';
-import { overdueCheck } from './request-utils';
-import { validateTitle } from './request-utils';
-import { validateCategory } from './request-utils';
-import { summaryText } from './request-utils';
+import { idFormatting } from './request-utils.ts';
+import { slaCalculation } from './request-utils.ts';
+import { overdueCheck } from './request-utils.ts';
+import { validateTitle } from './request-utils.ts';
+import { validateCategory } from './request-utils.ts';
+import { summaryText } from './request-utils.ts';
 
 
 type RequestImput = [number, string, number, number, string, string, string];
