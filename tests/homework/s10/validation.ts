@@ -5,8 +5,8 @@ export function toRequest(value: unknown): ServiceRequest {
     throw new Error('Must be an object');
   }
   const v = value as Record<string, unknown>;
-  if (typeof v.id !== 'number') {
-    throw new Error(`${v.id} - Must be a number`);
+  if (typeof v.id !== 'number' || v.id <= 0) {
+    throw new Error(`${v.id} - Must be a positive number`);
   }
   if (typeof v.title !== 'string' || v.title.length < 5) {
     throw new Error('At least 5 characters');

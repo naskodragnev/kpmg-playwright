@@ -57,7 +57,7 @@ export function validateTitle(assignedTitle: string): string{
 
 
 // Category check against an allowed list
-export function validateCategory(assignedCategory: string): string{
+export function validateCategory(assignedCategory: string): unknown{
     if(assignedCategory === 'Lighting' || assignedCategory === 'Infrastructure' ){
         return `Category: ${assignedCategory}`;
     }
@@ -68,8 +68,8 @@ export function validateCategory(assignedCategory: string): string{
 //console.log(checkCategory);
 
 // Summary text
-export function summaryText(getSummary: string): string{
-    if (getSummary !== null || undefined){
+export function summaryText(getSummary: unknown): unknown{
+    if (getSummary !== null || getSummary !== undefined || summaryText.length <= 0){
         return getSummary;
     }
     return "No summary given.";
