@@ -24,16 +24,23 @@ type RequestRejected = {
     reason: string;
 }
 
-type RequestStatus = RequestSubmitted | RequestInReview | RequestWaitingForInfo | RequestResolved | RequestRejected;
+export type RequestStatus = RequestSubmitted | RequestInReview | RequestWaitingForInfo | RequestResolved | RequestRejected;
+let nextStatus: string;
 
-
-function checkRequest(check: RequestStatus) {
+// Function to get next status based on the current status.
+export function statusTransition(check: RequestStatus) {
     if (check.status === 'Submitted') {
-        return 'Submitted';
+        console.log(`Current state is: ${check.status}`);
+        nextStatus = 'InReview';
+        return (`Next status is: ${nextStatus}`);
     } else if (check.status === 'InReview'){
-        return `Status In Review. Assignee: ${check.assignee}`;
+        console.log(`Current state is: ${check.status}. Assignee: ${check.assignee}`);
+        nextStatus = 'WaitingForInfo';
+        return `Next status is: ${nextStatus}`;
     } else if (check.status === 'WaitingForInfo'){
-        return `Status Waiting for Info. Question: ${check.question}`;
+        console.log(`Current state is: ${check.status}. Question: ${check.question}`);
+        nextStatus = 'Resolved';
+        return `Next status is: ${nextStatus}`;
     } else if (check.status === 'Resolved'){
         return `Status Resolved. Resolution: ${check.resolution}`;
     } else if (check.status === 'Rejected'){
@@ -42,14 +49,14 @@ function checkRequest(check: RequestStatus) {
         return 'Invalid Status';
 }
 
-const requestOne: RequestStatus = {
-    status: 'Submitted'
-}
-const requestTwo: RequestStatus = {
+
+// We imagine this is the current status of the request.
+const currentRequestState: RequestStatus = {
     status: 'InReview',
     assignee: 'User1'
 }
 
+// Uses the function to get current state and next state.
+const nextState = statusTransition(currentRequestState);
+console.log(nextState);
 
-console.log(checkRequest(requestOne));
-console.log(checkRequest(requestTwo));
